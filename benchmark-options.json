@@ -1,0 +1,23 @@
+{
+  "drop_missing": [
+    "trip_distance",
+    "passenger_count",
+    "fare_amount",
+    "tpep_pickup_datetime"
+  ],
+  "deduplicate": true,
+  "tasks": ["clustering", "aggregation"],
+  "clustering": {
+    "features": [
+      "trip_distance",
+      "passenger_count",
+      "fare_amount"
+    ],
+    "k": 3
+  },
+  "aggregation": {
+    "group": "tpep_pickup_datetime",
+    "time_unit": "day",
+    "mean": "fare_amount"
+  }
+}
